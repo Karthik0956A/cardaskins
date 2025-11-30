@@ -1,0 +1,32 @@
+{
+  "name": "cardaskins",
+  "version": "1.0.0",
+  "description": "CardaSkins - CS:GO Skin Marketplace on Cardano Blockchain",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "build": "cd frontend && npm install && npm run build",
+    "start": "cd backend && npm start",
+    "dev": "echo 'Please run services separately: npm run dev:frontend, npm run dev:backend, npm run dev:steam'",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:steam": "cd mock-steam && npm run dev"
+  },
+  "engines": {
+    "node": ">=18.0.0 <=28.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Karthik0956A/cardaskins.git"
+  },
+  "keywords": [
+    "cardano",
+    "blockchain",
+    "nft",
+    "csgo",
+    "marketplace"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

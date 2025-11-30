@@ -1,0 +1,87 @@
+-- CardaSkins Escrow Smart Contract (Pseudocode)
+-- This file describes the intended Plutus smart contract logic for NFT escrow trading
+-- NOT actual executable Plutus code - placeholder for real implementation
+
+-- Contract Purpose:
+-- Escrow service that holds NFTs and ADA until trade conditions are met
+-- Buyer deposits ADA, Seller deposits NFT, both must confirm for trade completion
+
+-- Key Parameters:
+-- sellerPkh: Public key hash of the seller
+-- buyerPkh: Public key hash of the buyer  
+-- nftPolicyId: Policy ID of the NFT being traded
+-- nftAssetName: Asset name of the NFT being traded
+-- priceADA: Amount of ADA required for the trade (in Lovelace)
+-- deadline: Slot after which trade can be cancelled
+-- escrowFee: Platform fee percentage
+
+-- Datum (State stored on-chain):
+-- {
+--   seller: sellerPkh,
+--   buyer: buyerPkh,
+--   nft: (policyId, assetName),
+--   price: priceADA,
+--   deadline: Slot,
+--   sellerConfirmed: Bool,
+--   buyerConfirmed: Bool
+-- }
+
+-- Redeemer (Actions):
+-- 1. SellerDeposit: Seller deposits NFT into escrow
+-- 2. BuyerDeposit: Buyer deposits ADA into escrow
+-- 3. ConfirmTrade: Either party confirms trade completion
+-- 4. CancelTrade: Cancel and refund if deadline passed
+-- 5. ReleaseFunds: Release ADA to seller, NFT to buyer (both confirmed)
+
+-- Validation Logic:
+-- SellerDeposit:
+--   - Must be from seller address
+--   - Must deposit exact NFT (policyId, assetName)
+--   - Update datum: sellerDeposited = True
+-- 
+-- BuyerDeposit:
+--   - Must be from buyer address
+--   - Must deposit exact priceADA amount
+--   - Update datum: buyerDeposited = True
+--
+-- ConfirmTrade:
+--   - Can be called by either seller or buyer
+--   - Must have both NFT and ADA in escrow
+--   - Update datum: set confirmed flag for caller
+--   - If both confirmed: proceed to ReleaseFunds
+--
+-- ReleaseFunds:
+--   - Both sellerConfirmed AND buyerConfirmed must be True
+--   - NFT must be sent to buyer
+--   - ADA must be sent to seller (minus platform fee)
+--   - Platform fee sent to treasury address
+--
+-- CancelTrade:
+--   - Current slot must be > deadline
+--   - Refund NFT to seller if deposited
+--   - Refund ADA to buyer if deposited
+--   - Only if trade not already confirmed
+
+-- Security Considerations:
+-- - Time-locked cancellation prevents indefinite escrow
+-- - Both parties must explicitly confirm
+-- - Atomic swaps prevent partial completion
+-- - Platform fee deducted before payout
+-- - All validations happen on-chain
+
+-- Integration Notes:
+-- - Use cardano-serialization-lib for transaction building
+-- - Use Blockfrost API for querying blockchain state
+-- - Backend simulates confirmation logic off-chain
+-- - Real on-chain version would use PlutusTx compiler
+
+-- Example Usage Flow:
+-- 1. Seller creates listing, contract address generated
+-- 2. Seller calls SellerDeposit with NFT
+-- 3. Buyer calls BuyerDeposit with ADA
+-- 4. Seller calls ConfirmTrade
+-- 5. Buyer calls ConfirmTrade
+-- 6. Transaction automatically executes ReleaseFunds
+-- 7. NFT transferred to buyer, ADA transferred to seller
+
+

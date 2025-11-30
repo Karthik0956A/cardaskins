@@ -1,0 +1,31 @@
+{
+  "name": "cardaskins-backend",
+  "version": "1.0.0",
+  "description": "CardaSkins backend API",
+  "main": "server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0 <=28.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seedListings.js",
+    "build": "cd ../frontend && npm install && npm run build",
+    "build:frontend": "cd ../frontend && npm run build",
+    "postinstall": "npm run build:frontend || true"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "axios": "^1.6.2",
+    "redis": "^4.6.11",
+    "bullmq": "^5.4.1",
+    "@blockfrost/blockfrost-js": "^6.0.0",
+    "@emurgo/cardano-serialization-lib-nodejs": "^11.3.0",
+    "uuid": "^9.0.1"
+  }
+}
+

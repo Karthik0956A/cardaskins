@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: cardaskins
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: cd backend && npm install && npm run build:frontend
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        sync: false
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: BLOCKFROST_PROJECT_ID
+        sync: false
+      - key: BLOCKFROST_NETWORK
+        value: preprod
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: cardaskins
+          property: url
+
